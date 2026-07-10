@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Smart Lender
 
 ML-powered loan eligibility prediction system. Built to match this
@@ -152,3 +153,6 @@ test set — on this real dataset, that's currently **Random Forest**
 normal, defensible outcome of real model comparison, not a bug. The app
 reads the winning model's name dynamically, so nothing needs to change
 if retraining on different/more data shifts the winner to XGBoost.
+=======
+# smartlender
+>>>>>>> 42a2ed5cd8c8f78c8c3873c415ad2cc87fd2cc4c
