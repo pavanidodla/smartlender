@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Smart Lender — Data Insights{% endblock %}
+{% block content %}
+
+<p class="eyebrow">Exploratory data analysis</p>
+<h1 class="page-title">What the applicant data shows</h1>
+<p class="subtitle">
+  Before any model was trained, the dataset was explored to understand
+  which applicant attributes actually move the needle on approval —
+  this is the analysis that shaped the feature engineering and model
+  choices on the desk.
+</p>
+
+<h2 style="font-family:'Fraunces',serif;font-size:1.3rem;margin:2rem 0 0.6rem;">Applicant profile — count plots</h2>
+<p class="subtitle" style="margin-bottom:0.8rem;">
+  How applicants break down across gender, marital status, education,
+  employment, property area, credit history, and loan outcome.
+</p>
+<img class="chart" src="{{ url_for('static', filename='eda/count_plots.png') }}" alt="Count plots of categorical features">
+
+<h2 style="font-family:'Fraunces',serif;font-size:1.3rem;margin:2rem 0 0.6rem;">Income &amp; loan amount — distributions</h2>
+<p class="subtitle" style="margin-bottom:0.8rem;">
+  Applicant income, co-applicant income, and loan amount are all
+  right-skewed — a small number of high earners and large loans pull
+  the distribution's tail out, which is why a log transform is applied
+  before training.
+</p>
+<img class="chart" src="{{ url_for('static', filename='eda/distribution_plots.png') }}" alt="Distribution plots of numeric features">
+<img class="chart" src="{{ url_for('static', filename='eda/distribution_plots_log.png') }}" alt="Log-transformed distribution plots">
+
+<h2 style="font-family:'Fraunces',serif;font-size:1.3rem;margin:2rem 0 0.6rem;">What drives approval — bar charts</h2>
+<p class="subtitle" style="margin-bottom:0.8rem;">
+  Approval rate broken down by each factor. Credit history stands out
+  sharply: applicants with a clean credit history are approved at a
+  far higher rate than those without one.
+</p>
+<img class="chart" src="{{ url_for('static', filename='eda/approval_rate_by_factor.png') }}" alt="Approval rate by factor bar charts">
+
+<h2 style="font-family:'Fraunces',serif;font-size:1.3rem;margin:2rem 0 0.6rem;">Income vs. loan amount</h2>
+<img class="chart" src="{{ url_for('static', filename='eda/income_vs_loanamount.png') }}" alt="Scatter plot of income vs loan amount">
+
+<h2 style="font-family:'Fraunces',serif;font-size:1.3rem;margin:2rem 0 0.6rem;">Correlation heatmap</h2>
+<img class="chart" src="{{ url_for('static', filename='eda/correlation_heatmap.png') }}" alt="Correlation heatmap of numeric features">
+
+<a class="back-link" href="{{ url_for('about') }}">See how these insights fed model selection →</a>
+
+{% endblock %}

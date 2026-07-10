@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Smart Lender — Decision{% endblock %}
+{% block content %}
+
+<p class="eyebrow">Underwriting result</p>
+<h1 class="page-title">Decision on file</h1>
+
+<div class="verdict">
+  <div class="stamp {{ 'approved' if result.approved else 'rejected' }}">
+    {{ result.status_text }}
+  </div>
+
+  <div class="confidence-row">
+    <div class="confidence-label">
+      <span>Model confidence</span>
+      <span>{{ result.confidence }}%</span>
+    </div>
+    <div class="confidence-track">
+      <div class="confidence-fill {{ 'approved' if result.approved else 'rejected' }}"
+           style="width: {{ result.confidence }}%;"></div>
+    </div>
+  </div>
+
+  <p class="model-tag">Scored by <b>{{ result.model_used }}</b></p>
+
+  {% if result.risk_flag %}
+    <div class="risk-note">⚑ {{ result.risk_flag }}</div>
+  {% endif %}
+
+  <table class="summary-table">
+    <thead>
+      <tr><th>Field</th><th>Value</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Gender</td><td>{{ result.input.Gender }}</td></tr>
+      <tr><td>Married</td><td>{{ result.input.Married }}</td></tr>
+      <tr><td>Dependents</td><td>{{ result.input.Dependents }}</td></tr>
+      <tr><td>Education</td><td>{{ result.input.Education }}</td></tr>
+      <tr><td>Self-employed</td><td>{{ result.input.Self_Employed }}</td></tr>
+      <tr><td>Applicant income</td><td>₹{{ result.input.ApplicantIncome | int }}</td></tr>
+      <tr><td>Co-applicant income</td><td>₹{{ result.input.CoapplicantIncome | int }}</td></tr>
+      <tr><td>Loan amount</td><td>₹{{ result.input.LoanAmount | int }}k</td></tr>
+      <tr><td>Loan term</td><td>{{ result.input.Loan_Amount_Term | int }} months</td></tr>
+      <tr><td>Credit history</td><td>{{ "On file" if result.input.Credit_History == 1 else "Not on file" }}</td></tr>
+      <tr><td>Property area</td><td>{{ result.input.Property_Area }}</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<a class="back-link" href="{{ url_for('predict') }}">← Score another applicant</a>
+
+{% endblock %}

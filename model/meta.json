@@ -1,0 +1,38 @@
+{
+  "best_model": "Random Forest",
+  "feature_cols": [
+    "Gender",
+    "Married",
+    "Dependents",
+    "Education",
+    "Self_Employed",
+    "Property_Area",
+    "ApplicantIncome",
+    "CoapplicantIncome",
+    "LoanAmount",
+    "Loan_Amount_Term",
+    "Credit_History"
+  ],
+  "results": {
+    "Decision Tree": {
+      "train_acc": 82.34,
+      "test_acc": 76.42,
+      "cv_acc": 72.55
+    },
+    "Random Forest": {
+      "train_acc": 90.8,
+      "test_acc": 79.67,
+      "cv_acc": 76.41
+    },
+    "KNN": {
+      "train_acc": 75.07,
+      "test_acc": 75.61,
+      "cv_acc": 69.44
+    },
+    "XGBoost": {
+      "train_acc": 84.27,
+      "test_acc": 78.05,
+      "cv_acc": 75.82
+    }
+  }
+}

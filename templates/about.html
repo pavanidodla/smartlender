@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Smart Lender — Model Room{% endblock %}
+{% block content %}
+
+<p class="eyebrow">Behind the desk</p>
+<h1 class="page-title">How the model was chosen</h1>
+<p class="subtitle">
+  Four classifiers were trained on the same applicant data and evaluated
+  head-to-head. The one with the best test accuracy — {{ model_name }} —
+  was promoted to production and is what scores every application on the
+  desk today.
+</p>
+
+<div class="model-cards">
+  {% for name, r in results.items() %}
+    <div class="model-card {{ 'best' if name == model_name else '' }}">
+      {% if name == model_name %}<span class="best-tag">★ In production</span>{% endif %}
+      <h3>{{ name }}</h3>
+      <div class="acc-row"><span>Train accuracy</span><span>{{ r.train_acc }}%</span></div>
+      <div class="acc-row"><span>Test accuracy</span><span>{{ r.test_acc }}%</span></div>
+    </div>
+  {% endfor %}
+</div>
+
+<img class="chart" src="{{ url_for('static', filename='model_comparison.png') }}" alt="Model comparison chart">
+<img class="chart" src="{{ url_for('static', filename='confusion_matrix_best.png') }}" alt="Confusion matrix of best model">
+
+<a class="back-link" href="{{ url_for('home') }}">← Back to application</a>
+
+{% endblock %}
